@@ -1,6 +1,7 @@
 import { Flex, Spinner, Stack, Text } from "@chakra-ui/react";
 import { useQuery } from "@tanstack/react-query";
 import TodoItem from "./TodoItem";
+import { BASE_URL } from "@/App";
 
 export type Todo = {
     _id: number;
@@ -12,7 +13,7 @@ const TodoList = () => {
 	const {data:todos, isLoading} = useQuery<Todo[]>({
         queryKey:["todos"], 
         queryFn: async () => {
-			const res = await fetch("http://localhost:8080/api/todos")
+			const res = await fetch(BASE_URL + "/todos");
 
 			if (!res.ok) {
 				const msg = await res.text()
@@ -27,7 +28,7 @@ const TodoList = () => {
 		<>
 			<Text fontSize={"4xl"} textTransform={"uppercase"} fontWeight={"bold"} textAlign={"center"} my={2}
             bgGradient='to-l'
-            gradientFrom='#0b85f8'
+            gradientFrom='#c9cbce'
             gradientTo='#00ffff'
             bgClip='text'
             color='transparent'
